@@ -2,11 +2,18 @@ public class Rectangle {
     private double width;
     private double height;
 
+    /**
+     * Constructor
+     */
     public Rectangle(double w, double h) {
         this.width = w;
         this.height = h;
     }
 
+    /**
+     * return the area
+     * @post area = width * height
+     */
     public double area(){
         return width * height;
     }
