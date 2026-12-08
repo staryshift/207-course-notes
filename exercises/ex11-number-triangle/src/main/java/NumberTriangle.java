@@ -105,10 +105,10 @@ public class NumberTriangle {
   public int retrieve(String path) {
     NumberTriangle triangle = this;
     for (int i = 0; i < path.length(); i++) {
-      if (triangle = path.charAt(i) == 'l') {
-        triangle.left;
+      if (path.charAt(i) == 'l') {
+        triangle = triangle.left;
       } else {
-        triangle.right;
+        triangle = triangle.right;
       }
     }
     return triangle.root;
@@ -170,37 +170,31 @@ public class NumberTriangle {
     BufferedReader br = Files.newBufferedReader(Path.of(fname));
 
     int row = 1;
-    NumberTriangle[] previous_row = new NumberTriangle[row];
-
-    // We need to return the top of the NumberTriangle, so here is a variable for it.
+    NumberTriangle[] previousRow = null;
     NumberTriangle top = null;
 
     String line = br.readLine();
     while (line != null) {
-
+      String[] nums = line.trim().split("\\s+");
       // Remove this line when you are done; it is here so that the starter code
       // prints the contents of the file when you run it.
-
       NumberTriangle[] current_row = new NumberTriangle[row];
-      String[] nums = line.trim().split(" ");
+      for (int i = 0; i < row; i++) {
+        currentRow[i] = new NumberTriangle(Integer.parseInt(nums[i]));
+      }
 
-      if (row == 1) {
-        top = new NumberTriangle(Integer.parseInt(nums[0]));
-        current_row[0] = top;
+      if (previousRow == null) {
+        top = currentRow[0];
       } else {
-        // Assign a number triangle for each one of the numbers in this row
-        for (int i = 0; i < row; i++) {
-          current_row[i] = new NumberTriangle(Integer.parseInt(nums[i]));
-        }
-
-        // Assign the parents to the children
-        for (int i = 0; i < previous_row.length; i++) {
-          previous_row[i].setLeft(current_row[i]);
-          previous_row[i].setRight(current_row[i + 1]);
+        // parent i gets children i and i+1, so neighbouring parents share a child
+        for (int i = 0; i < previousRow.length; i++) {
+          previousRow[i].setLeft(currentRow[i]);
+          previousRow[i].setRight(currentRow[i + 1]);
         }
       }
 
-      // read the next line
+      previousRow = currentRow;
+      row++;
       line = br.readLine();
     }
     br.close();
