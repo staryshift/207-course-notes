@@ -103,15 +103,15 @@ public class NumberTriangle {
    * @return the root value at the location indicated by path
    */
   public int retrieve(String path) {
-    NumberTriangle cur = this;
+    NumberTriangle triangle = this;
     for (int i = 0; i < path.length(); i++) {
-      if (path.charAt(i) == 'l') {
-        cur = cur.left;
+      if (triangle = path.charAt(i) == 'l') {
+        triangle.left;
       } else {
-        cur = cur.right;
+        triangle.right;
       }
     }
-    return cur.root;
+    return triangle.root;
   }
 
   /**
