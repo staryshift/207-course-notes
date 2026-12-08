@@ -2,7 +2,7 @@ public class Rectangle {
     private double width;
     private double height;
 
-    public Rectangle(double w, double h){
+    public Rectangle(double w, double h) {
         this.width = w;
         this.height = h;
     }
@@ -20,8 +20,12 @@ public class Rectangle {
       height = height * factor;
     }
 
-    public boolean isLargerThan(Rectangle other){
-        return area() > other.area()
+    /**
+     * compare the area of the rectangle
+     * @param other
+     */
+    public boolean isLargerThan(Rectangle other) {
+        return area() > other.area();
         }
     }
 }
