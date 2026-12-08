@@ -31,8 +31,8 @@ public class CounterPanel extends JPanel {
     button.addActionListener(new ActionListener() {
         @Override
           public void actionPerformed(ActionEvent e) {
-              count += count;
-              label.setText("Count: " + count);
+            label.setText("Count: " + count);
+            count += count;
           }
       });
   }
