@@ -38,9 +38,9 @@ public class MyHashing {
    * @return the seed value from before this call
    */
   public int hash(int value) {
-    int return_seed = this.seed;
+    int previousSeed = this.seed;
     this.seed = value;
-    return return_seed;
+    return previousSeed;
   }
 
   /**

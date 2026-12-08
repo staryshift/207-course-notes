@@ -3,6 +3,8 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 /**
  * Exercise (Chapter 4: GUIs with Swing) — handling button clicks.
@@ -30,9 +32,9 @@ public class CounterPanel extends JPanel {
     add(button);
     button.addActionListener(new ActionListener() {
         @Override
-          public void actionPerformed(ActionEvent e) {
+        public void actionPerformed(ActionEvent e) {
+            count++;
             label.setText("Count: " + count);
-            count += count;
           }
       });
   }
